@@ -327,8 +327,13 @@ private struct TokenSettingsView: View {
 }
 
 private struct AboutSettingsView: View {
+    @Environment(\.openWindow) private var openWindow
     private let repositoryURL = URL(string: "https://github.com/h3pdesign/GitBird")!
+    #if APP_STORE_BUILD
+    private let releasesURL = URL(string: "https://apps.apple.com/app/id6798339412")!
+    #else
     private let releasesURL = URL(string: "https://github.com/h3pdesign/GitBird/releases/latest")!
+    #endif
     private let issuesURL = URL(string: "https://github.com/h3pdesign/GitBird/issues")!
     private let originalProjectURL = URL(string: "https://github.com/0x2E/GitStatus")!
     private let iconParkURL = URL(string: "https://github.com/bytedance/IconPark")!
@@ -347,14 +352,18 @@ private struct AboutSettingsView: View {
                     }
 
                     Section("Links") {
+                        Button("Try sample notifications") { openWindow(id: "preview") }
+                        if let url = URL(string: "https://github.com/h3pdesign/GitBird/blob/main/PRIVACY.md") {
+                            Link("Privacy policy", destination: url)
+                        }
                         Link(destination: repositoryURL) {
                             Label("GitBird repository", systemImage: "chevron.left.forwardslash.chevron.right")
                         }
                         Link(destination: releasesURL) {
                             Label("Check for updates", systemImage: "arrow.down.circle")
                         }
-                        .help("Open the latest GitBird release in your browser")
-                        Text("Updates are downloaded manually from GitHub. Checking the latest release requires an internet connection.")
+                        .help(updateExplanation)
+                        Text(updateExplanation)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         Link(destination: issuesURL) {
@@ -403,6 +412,14 @@ private struct AboutSettingsView: View {
             .padding(20)
         }
         .navigationTitle("About")
+    }
+
+    private var updateExplanation: String {
+        #if APP_STORE_BUILD
+        "The App Store manages updates to this copy of GitBird."
+        #else
+        "Updates are downloaded manually from GitHub. Checking the latest release requires an internet connection."
+        #endif
     }
 
     private var appSummary: some View {
@@ -469,6 +486,7 @@ private struct SupportSettingsView: View {
     var body: some View {
         ScrollView {
             Form {
+                #if !APP_STORE_BUILD
                 Section {
                     Text("Support GitBird")
                         .font(.headline)
@@ -521,12 +539,16 @@ private struct SupportSettingsView: View {
                     Text("Support Development")
                 }
 
+                #endif
+
                 Section("More ways to support") {
+                    #if !APP_STORE_BUILD
                     if let url = URL(string: "https://www.patreon.com/h3p") {
                         Link(destination: url) {
                             Label("Support via Patreon", systemImage: "safari")
                         }
                     }
+                    #endif
                     if let url = URL(string: "https://github.com/h3pdesign/GitBird") {
                         Link(destination: url) {
                             Label("Star on GitHub", systemImage: "star")
@@ -547,9 +569,11 @@ private struct SupportSettingsView: View {
             .padding(20)
         }
         .navigationTitle("Support")
+        #if !APP_STORE_BUILD
         .task { await support.refresh() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await support.refresh() } }
         }
+        #endif
     }
 }

@@ -12,6 +12,7 @@ struct ContentView: View {
     @EnvironmentObject var runtimeData: RuntimeData
     @Environment(\.openURL) private var openURL
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.openWindow) private var openWindow
     @Environment(\.dismiss) private var dismiss
 
     @AppStorage("settingsSection") private var settingsSection = "general"
@@ -421,13 +422,75 @@ struct ContentView: View {
         }
     }
 
-    private var errorNotice: some View { NotificationErrorNotice() }
+    private var errorNotice: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            NotificationErrorNotice()
+            if runtimeData.notifications.isEmpty {
+                Button("Try sample notifications") { openWindow(id: "preview") }
+            }
+        }
+    }
 
     @MainActor
     private func closeMenuWindowIfPossible() {
         // MenuBarExtra(.window) windows may not support performClose, which can trigger a system beep.
         dismiss()
         NSApp.keyWindow?.orderOut(nil)
+    }
+}
+
+/// A separate local preview never reads credentials or sends provider actions.
+struct NotificationPreviewView: View {
+    @State private var completedIDs = Set<String>()
+    @State private var readIDs = Set<String>()
+    @State private var search = ""
+    @Environment(\.openSettings) private var openSettings
+    @AppStorage("settingsSection") private var settingsSection = "general"
+
+    private var samples: [GitHubNotificationThread] {
+        let examples = [
+            ("review", "Review the next release", "PullRequest", "review_requested"),
+            ("mention", "You were mentioned in an issue", "Issue", "mention"),
+            ("release", "A new version is available", "Release", "subscribed")
+        ]
+        return examples.compactMap { id, title, type, reason in
+            guard !completedIDs.contains(id),
+                  let url = URL(string: "https://github.com/h3pdesign/GitBird") else { return nil }
+            return GitHubNotificationThread(id: id,
+                repository: GitHubRepository(fullName: "example/project", owner: nil),
+                subject: .init(title: title, type: type, url: nil, latestCommentUrl: nil),
+                reason: reason, unread: !readIDs.contains(id), updatedAt: .now,
+                lastReadAt: nil, url: url, subscriptionUrl: nil)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Sample notifications").font(.headline)
+            Text("Try search, read, and done actions with sample data. Your accounts are not connected in this preview.")
+                .font(.subheadline).foregroundStyle(.secondary)
+            TextField("Search samples", text: $search)
+                .textFieldStyle(.roundedBorder)
+            ScrollView {
+                VStack(spacing: 2) {
+                    ForEach(samples.filter { $0.matchesSearch(search) }) { thread in
+                        NotificationRowView(thread: thread, details: nil, onOpen: { _, _ in },
+                            onMarkAsDone: { completedIDs.insert($0.id) },
+                            onMarkAsRead: { readIDs.insert($0.id) }, provider: .github,
+                            allowedAvatarHosts: [])
+                    }
+                    if samples.isEmpty { Text("All samples completed. Reset to try again.").foregroundStyle(.secondary) }
+                }
+            }
+            HStack {
+                Button("Reset samples") { completedIDs = []; readIDs = []; search = "" }
+                Spacer()
+                Button("Connect account") { settingsSection = "token"; openSettings() }
+            }
+        }
+        .padding(16)
+        .frame(width: 420, height: 520)
+        .background(MenuBarWindowSurface())
     }
 }
 

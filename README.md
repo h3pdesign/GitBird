@@ -92,6 +92,14 @@ The project uses Swift 6 and enables complete strict-concurrency checking in Deb
 
 Open Settings → **Support** for Patreon, repository, and feedback links. Optional App Store tip support is implemented, but requires App Store distribution and a configured, approved consumable before it becomes available. The GitHub release does not include a live App Store purchase product. All app features remain available without a purchase. The App Store tip is consumable and repeatable; it has no subscription, automatic renewal, or restorable feature entitlement. Pricing comes from StoreKit for the current storefront.
 
+### App Store distribution
+
+The App Store build is free and does not include purchases or external support-payment links. Its update link opens the Mac App Store. Build it with `SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) APP_STORE_BUILD'` and `MACOSX_DEPLOYMENT_TARGET=14.6`, then export the archive with Xcode's `app-store-connect` method. Keep the compilation condition on the archive command; the standard GitHub build retains its existing support and manual-update controls.
+
+Version 2.1.11/build 195 adds a local sample-notification window accessible from the initial notification popup or Settings → About → **Try sample notifications**. It supports search, read, completion, and reset without accessing credentials or sending provider actions. The [privacy policy](./PRIVACY.md) describes direct provider requests, local preferences, Keychain credentials, and diagnostics.
+
+The following optional-tip setup applies to distributions with support purchases enabled; it is not required for the App Store build above.
+
 ### App Store setup
 
 The implementation uses product ID `com.h3p.GitBird.support.tip`. This is a proposed new GitBird product ID, not a verified App Store Connect listing. Before enabling tips in an App Store release:

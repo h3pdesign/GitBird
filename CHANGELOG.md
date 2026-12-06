@@ -4,6 +4,18 @@ All notable changes to GitBird are documented here.
 
 ## Unreleased
 
+## [2.1.11] - 2026-12-06
+
+### Added
+
+- Try search, read, and completion actions in a local sample-notification preview before connecting an account.
+- In-app privacy policy and a bundled privacy manifest covering local preferences and log-file access.
+
+### Fixed
+
+- Refresh cached subject details when an existing notification receives new activity.
+- App Store builds use App Store updates and omit unconfigured support purchases and external payment links.
+
 ## [2.1.10] - 2026-10-25
 
 ### Fixed

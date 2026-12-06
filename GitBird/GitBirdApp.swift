@@ -20,7 +20,9 @@ struct GitBirdApp: App {
         #else
         let isHostedTest = false
         #endif
+        #if !APP_STORE_BUILD
         if !isHostedTest { support.start() }
+        #endif
         AppLog.bootstrap()
         AppLog.info("App launch")
         if !isHostedTest {
@@ -39,6 +41,12 @@ struct GitBirdApp: App {
                 .environmentObject(RuntimeData.shared)
         }
         .menuBarExtraStyle(.window)
+
+        Window("GitBird Preview", id: "preview") {
+            NotificationPreviewView()
+        }
+        .defaultSize(width: 420, height: 520)
+        .windowResizability(.contentSize)
 
         Settings {
             SettingView()

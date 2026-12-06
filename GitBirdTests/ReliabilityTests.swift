@@ -1041,6 +1041,25 @@ final class ReliabilityTests: XCTestCase {
         data.stop()
     }
 
+    func testRefreshInvalidatesDetailsWhenSameSubjectReceivesNewActivity() async throws {
+        let subjectURL = try XCTUnwrap(URL(string: "https://api.github.com/repos/org/project/issues/1"))
+        let first = try Self.payload([Self.thread(updatedAt: Date(timeIntervalSince1970: 1_700_000_000), subjectURL: subjectURL)])
+        let second = try Self.payload([Self.thread(updatedAt: Date(timeIntervalSince1970: 1_700_000_100), subjectURL: subjectURL)])
+        let data = RuntimeData(defaults: defaults(), credentials: MemoryCredentials(["github": "test-token"]), apiSession: session { request in
+            if request.url?.path == "/notifications" {
+                return StubReply(body: ProviderStub.state.snapshot().filter { $0.url?.path == "/notifications" }.count == 1 ? first : second)
+            }
+            return StubReply()
+        })
+        defer { data.stop() }
+        await data.loadCredentials()
+        await eventually { data.lastPull != nil }
+        data.subjectDetailsByThreadId["1"] = GitHubSubjectDetails(htmlUrl: subjectURL, participants: [])
+        data.refreshNotifications()
+        await eventually { !data.isRefreshing && data.notifications.first?.updatedAt == Date(timeIntervalSince1970: 1_700_000_100) }
+        XCTAssertNil(data.subjectDetailsByThreadId["1"], "New activity must refresh cached participants and state, even when the subject URL is unchanged")
+    }
+
     nonisolated private static func payload(_ threads: [GitHubNotificationThread]) throws -> String {
         let encoder = JSONEncoder()
         encoder.keyEncodingStrategy = .convertToSnakeCase

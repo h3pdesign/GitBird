@@ -1068,6 +1068,8 @@ struct BulkActionContext: Identifiable {
             guard let previous = notifications.first(where: { $0.id == id }),
                   let current = threads.first(where: { $0.id == id }) else { return false }
             return previous.subject.url == current.subject.url
+                && previous.subject.latestCommentUrl == current.subject.latestCommentUrl
+                && previous.updatedAt == current.updatedAt
         }
         notifications = threads
     }

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+        C95F10203040506070809001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C95F10203040506070809002 /* PrivacyInfo.xcprivacy */; };
 		542612652ACFB17E00682CA7 /* GitBirdApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 542612642ACFB17E00682CA7 /* GitBirdApp.swift */; };
 		542612672ACFB17E00682CA7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 542612662ACFB17E00682CA7 /* ContentView.swift */; };
 		542612692ACFB17F00682CA7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 542612682ACFB17F00682CA7 /* Assets.xcassets */; };
@@ -33,6 +34,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+        C95F10203040506070809002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		542612612ACFB17E00682CA7 /* GitBird.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GitBird.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		542612642ACFB17E00682CA7 /* GitBirdApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitBirdApp.swift; sourceTree = "<group>"; };
 		542612662ACFB17E00682CA7 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -89,6 +91,7 @@
 			isa = PBXGroup;
 			children = (
 				542612732ACFD8FD00682CA7 /* Info.plist */,
+                C95F10203040506070809002 /* PrivacyInfo.xcprivacy */,
 				542612642ACFB17E00682CA7 /* GitBirdApp.swift */,
 				A73F10203040506070809002 /* SupportPurchaseManager.swift */,
 				A73F10203040506070809003 /* SupportOptional.storekit */,
@@ -199,6 +202,7 @@
 			files = (
 				5426126C2ACFB17F00682CA7 /* Preview Assets.xcassets in Resources */,
 				542612692ACFB17F00682CA7 /* Assets.xcassets in Resources */,
+                C95F10203040506070809001 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 		};
 		A73F10203040506070809012 /* Resources */ = {
@@ -374,7 +378,7 @@
 				CODE_SIGN_ENTITLEMENTS = GitBird/GitBird.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 194;
+				CURRENT_PROJECT_VERSION = 195;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"GitBird/Preview Content\"";
 				DEVELOPMENT_TEAM = CS727NF72U;
@@ -394,7 +398,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.6;
-				MARKETING_VERSION = 2.1.10;
+				MARKETING_VERSION = 2.1.11;
 				PRODUCT_BUNDLE_IDENTIFIER = com.h3p.GitBird;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -412,7 +416,7 @@
 				CODE_SIGN_ENTITLEMENTS = GitBird/GitBird.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 194;
+				CURRENT_PROJECT_VERSION = 195;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"GitBird/Preview Content\"";
 				DEVELOPMENT_TEAM = CS727NF72U;
@@ -432,7 +436,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.6;
-				MARKETING_VERSION = 2.1.10;
+				MARKETING_VERSION = 2.1.11;
 				PRODUCT_BUNDLE_IDENTIFIER = com.h3p.GitBird;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
