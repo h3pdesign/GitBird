@@ -39,3 +39,8 @@ This project is a native macOS menubar app built with SwiftUI. It shows the user
 - `main` is protected by a GitHub ruleset: it can't be deleted or force-pushed.
 - Every commit that reaches `main` must be signed (shown as Verified on GitHub).
 - If a branch has unsigned commits, open a pull request and squash-merge it on GitHub, which signs the result. Merge commits and rebase merges would bring in unsigned commits and be refused.
+
+## App Store submissions
+
+- Submit builds to the App Store only through the App Store Connect API, authenticated with an App Store Connect API key.
+- Never upload or submit manually through Xcode (Organizer) or Transporter.
